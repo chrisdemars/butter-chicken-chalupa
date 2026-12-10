@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Butter Chicken Chalupa — Countdown to Launch</title>
+<meta name="description" content="Countdown to the debut of the Butter Chicken Chalupa on December 10.">
+<meta property="og:title" content="The Butter Chicken Chalupa drops December 10">
+<meta property="og:image" content="images/butter-chicken-chalupa-1400x800.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #4f1b95;
+    --purple-deep: #2d0b5c;
+    --purple-ink: #1a0638;
+    --magenta: #e2006c;
+    --pink: #ff1a88;
+    --orange: #fe7f00;
+    --yellow: #f8d247;
+    --lilac: #f1e9f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: #fff;
+    background: var(--purple-ink);
+    overflow-x: hidden;
+  }
+
+  /* Top nav bar, black like tacobell.com */
+  .topbar {
+    background: #000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px;
+    position: sticky; top: 0; z-index: 20;
+  }
+  .brand {
+    font-family: "Anton", sans-serif; letter-spacing: .04em;
+    font-size: 22px; text-transform: uppercase; color: #fff; text-decoration: none;
+  }
+  .brand span { color: var(--pink); }
+  .nav-pill {
+    background: var(--magenta); color: #fff; text-decoration: none;
+    font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    padding: 10px 20px; border-radius: 999px;
+  }
+
+  .promo {
+    background: var(--magenta); color: #fff; text-align: center;
+    font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+    padding: 10px 16px;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(226,0,108,.45), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(254,127,0,.30), transparent 60%),
+      linear-gradient(160deg, var(--purple) 0%, var(--purple-deep) 55%, var(--purple-ink) 100%);
+    padding: 64px 24px 88px;
+    overflow: hidden;
+  }
+  .hero::after {
+    /* subtle diagonal stripes */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(-45deg, rgba(255,255,255,.035) 0 2px, transparent 2px 22px);
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
+  .grid {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center;
+  }
+  .eyebrow {
+    display: inline-block; background: var(--yellow); color: var(--purple-ink);
+    font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    padding: 7px 14px; border-radius: 4px; transform: rotate(-2deg);
+  }
+  h1 {
+    font-family: "Anton", sans-serif; text-transform: uppercase;
+    font-size: clamp(56px, 8.5vw, 120px); line-height: .9; letter-spacing: .01em;
+    margin: 20px 0 18px;
+  }
+  h1 .accent { color: var(--pink); display: block; }
+  .lede { font-size: 18px; line-height: 1.55; color: #e9dcf7; max-width: 520px; }
+
+  .product-card {
+    background: #fff; border-radius: 28px; padding: 18px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 6px rgba(255,26,136,.35);
+    transform: rotate(2deg);
+    position: relative;
+  }
+  .product-card img { width: 100%; height: auto; display: block; border-radius: 18px; }
+  .badge {
+    position: absolute; top: -22px; right: -14px;
+    width: 112px; height: 112px; border-radius: 50%;
+    background: var(--magenta); color: #fff;
+    display: grid; place-items: center; text-align: center;
+    font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 22px; line-height: 1;
+    transform: rotate(12deg);
+    box-shadow: 0 10px 24px rgba(0,0,0,.35);
+  }
+  .badge small { display: block; font-family: "Inter", sans-serif; font-weight: 800; font-size: 11px; letter-spacing: .12em; }
+
+  /* Countdown */
+  .countdown-label {
+    margin-top: 36px; font-weight: 800; font-size: 13px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--yellow);
+  }
+  .countdown {
+    display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap;
+  }
+  .unit {
+    background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.14);
+    border-radius: 16px; min-width: 104px; padding: 14px 10px 12px; text-align: center;
+    backdrop-filter: blur(4px);
+  }
+  .num {
+    font-family: "Anton", sans-serif; font-size: 56px; line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .lbl {
+    margin-top: 6px; font-size: 11px; font-weight: 800; letter-spacing: .16em;
+    text-transform: uppercase; color: #cdb8ea;
+  }
+  .launched {
+    display: none; margin-top: 22px;
+    font-family: "Anton", sans-serif; text-transform: uppercase;
+    font-size: clamp(40px, 6vw, 72px); line-height: .95;
+  }
+  .launched span { color: var(--yellow); }
+  body.is-live .countdown, body.is-live .countdown-label { display: none; }
+  body.is-live .launched { display: block; animation: pop .6s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .cta-row { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; text-decoration: none; cursor: pointer; border: 0;
+    font: 800 14px/1 "Inter", sans-serif; letter-spacing: .1em; text-transform: uppercase;
+    padding: 17px 28px; border-radius: 999px; transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--magenta); color: #fff; }
+  .btn-primary:hover { background: var(--pink); }
+  .btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+
+  /* Details strip */
+  .details { background: #fff; color: #000; padding: 72px 24px; }
+  .details h2 {
+    font-family: "Anton", sans-serif; text-transform: uppercase; color: var(--purple);
+    font-size: clamp(36px, 5vw, 56px); line-height: 1; margin-bottom: 36px; text-align: center;
+  }
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .feature {
+    background: var(--lilac); border-radius: 20px; padding: 26px 22px;
+    border-bottom: 6px solid var(--magenta);
+  }
+  .feature .ico { font-size: 34px; }
+  .feature h3 {
+    font-family: "Anton", sans-serif; text-transform: uppercase; color: var(--purple-ink);
+    font-size: 22px; margin: 10px 0 8px; letter-spacing: .01em;
+  }
+  .feature p { color: #3b3b3b; font-size: 15px; line-height: 1.5; }
+
+  footer {
+    background: #000; color: #9a90a8; text-align: center; font-size: 12px; line-height: 1.6;
+    padding: 28px 24px;
+  }
+
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; }
+    .product-card { order: -1; max-width: 560px; margin: 0 auto; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .unit { min-width: 0; flex: 1; }
+    .num { font-size: 42px; }
+  }
+  @media (max-width: 480px) {
+    .features { grid-template-columns: 1fr; }
+    .topbar { padding: 12px 16px; }
+    .badge { width: 88px; height: 88px; font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">Chalupa <span>Countdown</span></a>
+    <a class="nav-pill" href="https://www.tacobell.com/food/chalupas/butter-chicken-chalupa" target="_blank" rel="noopener">Order</a>
+  </header>
+  <div class="promo">New flavor drop · December 10</div>
+
+  <main>
+    <section class="hero">
+      <div class="wrap grid">
+        <div>
+          <span class="eyebrow">New · Limited Time</span>
+          <h1>Butter Chicken <span class="accent">Chalupa</span></h1>
+          <p class="lede">Butter chicken, piled into a pillowy fried chalupa shell and topped with crisp lettuce and shredded cheddar. It lands December 10.</p>
+
+          <div class="countdown-label" id="countdown-label">Launching in</div>
+          <div class="countdown" id="countdown" aria-live="polite">
+            <div class="unit"><div class="num" id="d">00</div><div class="lbl">Days</div></div>
+            <div class="unit"><div class="num" id="h">00</div><div class="lbl">Hours</div></div>
+            <div class="unit"><div class="num" id="m">00</div><div class="lbl">Mins</div></div>
+            <div class="unit"><div class="num" id="s">00</div><div class="lbl">Secs</div></div>
+          </div>
+          <div class="launched">It's <span>here.</span><br>Go get yours.</div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://www.tacobell.com/food/chalupas/butter-chicken-chalupa" target="_blank" rel="noopener">See it on tacobell.com</a>
+            <button class="btn btn-ghost" id="party" type="button">🎉 Celebrate</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="badge"><div><small>Drops</small>Dec<br>10</div></div>
+          <img src="images/butter-chicken-chalupa-1400x800.jpg" width="1400" height="800" alt="The Butter Chicken Chalupa: a fried chalupa shell filled with butter chicken, lettuce and shredded cheddar">
+        </div>
+      </div>
+    </section>
+
+    <section class="details">
+      <div class="wrap">
+        <h2>What's inside</h2>
+        <div class="features">
+          <div class="feature"><div class="ico">🍗</div><h3>Butter Chicken</h3><p>Butter chicken, the star of the show.</p></div>
+          <div class="feature"><div class="ico">🌮</div><h3>Chalupa Shell</h3><p>That signature fluffy-on-the-inside, crispy-on-the-outside fried shell.</p></div>
+          <div class="feature"><div class="ico">🥬</div><h3>Lettuce</h3><p>Crisp shredded lettuce for a cool crunch.</p></div>
+          <div class="feature"><div class="ico">🧀</div><h3>Cheddar</h3><p>Shredded cheddar cheese to finish it off.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Unofficial fan countdown page. Not affiliated with, endorsed by or sponsored by Taco Bell.<br>
+    Product image © Taco Bell. Availability, ingredients and launch timing may vary by location.
+  </footer>
+
+  <canvas id="confetti"></canvas>
+
+<script>
+(() => {
+  // Launch moment: midnight at the start of December 10, 2026, in the visitor's local time.
+  const LAUNCH = new Date(2026, 11, 10, 0, 0, 0);
+
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, "0");
+  let timer = null;
+
+  function goLive() {
+    document.body.classList.add("is-live");
+    document.querySelector(".promo").textContent = "Now available · The Butter Chicken Chalupa is here";
+    burst();
+  }
+
+  function tick() {
+    const diff = LAUNCH - Date.now();
+    if (diff <= 0) {
+      clearInterval(timer);
+      goLive();
+      return;
+    }
+    const s = Math.floor(diff / 1000);
+    $("d").textContent = pad(Math.floor(s / 86400));
+    $("h").textContent = pad(Math.floor(s % 86400 / 3600));
+    $("m").textContent = pad(Math.floor(s % 3600 / 60));
+    $("s").textContent = pad(s % 60);
+  }
+
+  // ---- Confetti (no dependencies) ----
+  const canvas = $("confetti");
+  const ctx = canvas.getContext("2d");
+  const COLORS = ["#4f1b95", "#e2006c", "#ff1a88", "#fe7f00", "#f8d247", "#ffffff", "#7a2283"];
+  let pieces = [], running = false, dpr = 1;
+
+  function resize() {
+    dpr = window.devicePixelRatio || 1;
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener("resize", resize);
+  resize();
+
+  function cannon(x, y, angle, count) {
+    for (let i = 0; i < count; i++) {
+      const a = angle + (Math.random() - 0.5) * 0.9;
+      const v = 9 + Math.random() * 12;
+      pieces.push({
+        x, y,
+        vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        w: 7 + Math.random() * 7, h: 10 + Math.random() * 10,
+        r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.35,
+        tilt: Math.random() * Math.PI, vt: 0.05 + Math.random() * 0.1,
+        color: COLORS[(Math.random() * COLORS.length) | 0],
+        shape: Math.random() < 0.25 ? "circle" : "rect",
+        life: 0
+      });
+    }
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+
+  function burst() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const W = innerWidth, H = innerHeight;
+    // Side cannons, then a shower from the top
+    cannon(0, H * 0.85, -Math.PI / 3, 160);
+    cannon(W, H * 0.85, -2 * Math.PI / 3, 160);
+    setTimeout(() => { cannon(W * 0.25, H, -Math.PI / 2.2, 110); cannon(W * 0.75, H, -Math.PI / 1.8, 110); }, 450);
+    setTimeout(() => {
+      for (let i = 0; i < 140; i++) cannon(Math.random() * W, -20, Math.PI / 2, 1);
+    }, 900);
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of pieces) {
+      p.life++;
+      p.vx *= 0.985;
+      p.vy = p.vy * 0.985 + 0.32;
+      p.x += p.vx + Math.sin(p.life * 0.05) * 0.6;
+      p.y += p.vy;
+      p.r += p.vr;
+      p.tilt += p.vt;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.r);
+      ctx.fillStyle = p.color;
+      if (p.shape === "circle") {
+        ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.tilt)), p.w, p.h * Math.abs(Math.cos(p.tilt)));
+      }
+      ctx.restore();
+    }
+    pieces = pieces.filter(p => p.y < innerHeight + 40 && p.life < 600);
+    if (pieces.length) requestAnimationFrame(frame);
+    else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  $("party").addEventListener("click", burst);
+
+  // Testing hook: add ?live to the URL to preview the post-launch state
+  if (new URLSearchParams(location.search).has("live")) { goLive(); return; }
+
+  tick();
+  if (Date.now() < LAUNCH) timer = setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
