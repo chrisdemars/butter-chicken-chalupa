@@ -2,7 +2,7 @@
 
 An unofficial fan page counting down to the debut of the **Butter Chicken Chalupa** on **December 10, 2026**. When the clock hits zero, confetti fires.
 
-**Live site:** https://bejewelled-treacle-f0206b.netlify.app
+**Live site:** https://butter-chicken-chalupa.netlify.app
 
 ## Why this exists
 
@@ -20,7 +20,7 @@ Butter chicken in a chalupa shell is worth a countdown clock and some confetti. 
 
 Add `?live` to the URL to preview the post-launch page with confetti:
 
-https://bejewelled-treacle-f0206b.netlify.app/?live
+https://butter-chicken-chalupa.netlify.app/?live
 
 ## How it's built
 
